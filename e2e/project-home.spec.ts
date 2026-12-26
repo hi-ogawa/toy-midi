@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { selectMenuItem } from "./helpers";
 
 test("home creates and reopens projects without project-type tabs", async ({
   page,
@@ -28,7 +27,7 @@ test("home creates and reopens projects without project-type tabs", async ({
   await page.getByTestId("new-project-button").click();
   await expect(page.getByTestId("draft-badge")).toBeVisible();
   await expect(page.getByTestId("project-name")).toHaveText("Untitled");
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
   await expect(page.getByText("No projects yet")).toBeVisible();
 
   // Start another, save it, and return home to its saved entry.
@@ -37,7 +36,7 @@ test("home creates and reopens projects without project-type tabs", async ({
   await expect(page).toHaveURL(/\/recorder\/[^/]+$/);
   await expect(page.getByTestId("draft-badge")).toHaveCount(0);
   const projectUrl = page.url();
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL("/");
   const project = page.locator(`a[href="${new URL(projectUrl).pathname}"]`);
   await expect(project).toBeVisible();
@@ -67,7 +66,7 @@ test("Projects search follows the temporary legacy filter", async ({
   await expect(page.getByTestId("project-name")).toHaveText("Blue session");
   await page.getByTestId("save-draft-button").click();
   await expect(page).toHaveURL(/\/recorder\/[^/]+$/);
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
   const search = page.getByRole("textbox", { name: "Search projects" });
   const status = page.getByRole("status");
   const current = page.getByRole("link", { name: /Blue session/ });
