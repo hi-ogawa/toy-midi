@@ -161,6 +161,15 @@ export function Header({
   });
   return (
     <header className="flex h-11 shrink-0 items-center gap-1 border-b-2 border-neutral-600 bg-neutral-800 px-2 shadow-sm">
+      <a
+        href={routes.home.href()}
+        title="Home"
+        aria-label="Home"
+        className="inline-flex size-control shrink-0 items-center justify-center rounded-md border border-transparent text-neutral-400 transition-colors outline-none hover:bg-neutral-700/50 hover:text-neutral-100 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <HouseIcon className="size-4" />
+      </a>
+      <div className="mx-1 h-5 w-px bg-neutral-600" />
       <Button
         data-testid="play-button"
         onClick={onPlayToggle}
@@ -437,7 +446,7 @@ export function Header({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {/* Grouped from the project outward: working in it, taking it
-              out, getting help, then leaving it. */}
+              out, then getting help. */}
           <DropdownMenuItem onSelect={onProjectCommentToggle}>
             <NotebookPenIcon />
             Project Comment
@@ -495,13 +504,6 @@ export function Header({
           <DropdownMenuItem onSelect={onHelpOpen}>
             <CircleHelpIcon />
             Help & Shortcuts
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem asChild>
-            <a href={routes.home.href()}>
-              <HouseIcon />
-              Home
-            </a>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

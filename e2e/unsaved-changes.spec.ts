@@ -1,6 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
 import { createProject, saveProject } from "./editor-helpers";
-import { selectMenuItem } from "./helpers";
 
 test("asks before leaving a project with unsaved edits", async ({ page }) => {
   const prompts = recordUnloadPrompts(page);
@@ -11,7 +10,7 @@ test("asks before leaving a project with unsaved edits", async ({ page }) => {
   const tempo = page.getByTestId("tempo-input");
   await tempo.fill("90");
   await tempo.press("Enter");
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
 
   // Stay on the project after declining to leave, with the edit kept.
   await expect.poll(() => prompts.length).toBe(1);
@@ -20,7 +19,7 @@ test("asks before leaving a project with unsaved edits", async ({ page }) => {
 
   // Save, and go home without being asked.
   await saveProject(page);
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL("/");
   expect(prompts).toHaveLength(1);
 });
@@ -32,7 +31,7 @@ test("asks before leaving a draft with unsaved edits", async ({ page }) => {
   await page.goto("/");
   await page.getByTestId("new-project-button").click();
   await expect(page.getByTestId("draft-badge")).toBeVisible();
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL("/");
 
   // Start another, change its tempo, and try to go home.
@@ -40,7 +39,7 @@ test("asks before leaving a draft with unsaved edits", async ({ page }) => {
   const tempo = page.getByTestId("tempo-input");
   await tempo.fill("90");
   await tempo.press("Enter");
-  await selectMenuItem(page, { menu: "Editor menu", item: "Home" });
+  await page.getByRole("link", { name: "Home" }).click();
 
   // Stay on the draft after declining to leave, with the edit kept.
   await expect.poll(() => prompts.length).toBe(1);
