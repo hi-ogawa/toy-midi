@@ -32,7 +32,7 @@ function main() {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <App />
-        <Toaster position="bottom-center" richColors />
+        <Toaster position="bottom-center" richColors closeButton />
       </QueryClientProvider>
     </StrictMode>,
   );
